@@ -68,7 +68,9 @@ here the `sradb` marts:
 path <- omicidx_download(
     "2026-10", "omicidx-sradb-2026-10.duckdb", tables = "sradb"
 )
-local_con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+local_con <- DBI::dbConnect(
+    duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+)
 ```
 
 `omicidx_release()` reports which release a connection is on, with the

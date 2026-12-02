@@ -19,7 +19,7 @@ test_that("check_accessions upper-cases, de-duplicates and checks types", {
 })
 
 test_that("text_search validates its arguments before querying", {
-    con <- DBI::dbConnect(duckdb::duckdb())
+    con <- DBI::dbConnect(duckdb::duckdb(shared_home = FALSE))
     on.exit(DBI::dbDisconnect(con))
     expect_error(sra_search(con, c("a", "b")))
     expect_error(sra_search(con, "a", limit = NA))

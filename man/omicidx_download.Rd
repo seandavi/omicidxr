@@ -19,8 +19,8 @@ example \code{"sradb"}). \code{NULL} (default) copies every table.
 }
 \value{
 \code{path}, invisibly. Open it with
-\code{DBI::dbConnect(duckdb::duckdb(), path)}; tables keep their names,
-for example \code{sradb.study}.
+\code{DBI::dbConnect(duckdb::duckdb(shared_home = FALSE), path)}; tables
+keep their names, for example \code{sradb.study}.
 }
 \description{
 Copies the tables of a release into a new DuckDB database file, so they
@@ -46,7 +46,9 @@ resets. Setting \code{HF_TOKEN} raises the limit.
 path <- omicidx_download(
     "latest", tempfile(fileext = ".duckdb"), tables = "geometadb.gpl"
 )
-con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+con <- DBI::dbConnect(
+    duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+)
 DBI::dbGetQuery(con, "SELECT count(*) AS n FROM geometadb.gpl")
 DBI::dbDisconnect(con)
 

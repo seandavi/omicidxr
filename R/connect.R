@@ -212,14 +212,16 @@ omicidx_release <- function(con) {
 #'   [omicidx_tables()] lists them.
 #'
 #' @return `path`, invisibly. Open it with
-#'   `DBI::dbConnect(duckdb::duckdb(), path)`; tables keep their names,
-#'   for example `sradb.study`.
+#'   `DBI::dbConnect(duckdb::duckdb(shared_home = FALSE), path)`; tables
+#'   keep their names, for example `sradb.study`.
 #'
 #' @examples
 #' path <- omicidx_download(
 #'     "latest", tempfile(fileext = ".duckdb"), tables = "geometadb.gpl"
 #' )
-#' con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+#' con <- DBI::dbConnect(
+#'     duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+#' )
 #' DBI::dbGetQuery(con, "SELECT count(*) AS n FROM geometadb.gpl")
 #' DBI::dbDisconnect(con)
 #'
