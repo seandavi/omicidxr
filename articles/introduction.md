@@ -49,7 +49,9 @@ the `sradb` marts:
 path <- omicidx_download(
     "2026-10", "omicidx-sradb-2026-10.duckdb", tables = "sradb"
 )
-local_con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+local_con <- DBI::dbConnect(
+    duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+)
 ```
 
 [`omicidx_release()`](https://seandavi.github.io/omicidxr/reference/omicidx_release.md)
@@ -64,13 +66,13 @@ release[c("version", "publish_date", "transform_sha", "lake_snapshot_id")]
 #> [1] "latest"
 #> 
 #> $publish_date
-#> [1] "2026-10-31"
+#> [1] "2026-12-02"
 #> 
 #> $transform_sha
-#> [1] "d14894249daa03adf0ca793f4185e129cf598ce7"
+#> [1] "b621f6dae17cf73f96fbee68b1b374cc35d8a51d"
 #> 
 #> $lake_snapshot_id
-#> [1] 4767
+#> [1] 7482
 ```
 
 To cite OmicIDX, cite the DOI of the monthly release you used, listed
@@ -83,20 +85,20 @@ tag, such as `2026-10`.
 ``` r
 
 omicidx_tables(con)
-#> # A tibble: 28 × 3
-#>    schema    table                  type      
-#>    <chr>     <chr>                  <chr>     
-#>  1 geometadb geo_supplemental_files VIEW      
-#>  2 geometadb gpl                    VIEW      
-#>  3 geometadb gse                    VIEW      
-#>  4 geometadb gse_gpl                VIEW      
-#>  5 geometadb gse_gsm                VIEW      
-#>  6 geometadb gsm                    VIEW      
-#>  7 main      bioprojects            VIEW      
-#>  8 main      biosamples             VIEW      
-#>  9 main      db_creation_metadata   BASE TABLE
-#> 10 main      geo_platforms          VIEW      
-#> # ℹ 18 more rows
+#> # A tibble: 41 × 3
+#>    schema    table                      type 
+#>    <chr>     <chr>                      <chr>
+#>  1 geometadb geo_supplemental_files     VIEW 
+#>  2 geometadb gpl                        VIEW 
+#>  3 geometadb gse                        VIEW 
+#>  4 geometadb gse_gpl                    VIEW 
+#>  5 geometadb gse_gsm                    VIEW 
+#>  6 geometadb gsm                        VIEW 
+#>  7 main      bioprojects                VIEW 
+#>  8 main      biosamples                 VIEW 
+#>  9 main      biosamples__attribute_recs VIEW 
+#> 10 main      ebi_biosamples             VIEW 
+#> # ℹ 31 more rows
 ```
 
 The `sradb` and `geometadb` schemas follow the tables of the SRAdb and
@@ -163,41 +165,56 @@ used, and nothing is read until `collect()`.
 
 db <- omicidx_db(con)
 db
-#> <omicidx_db> OmicIDX release latest (published 2026-10-31)
+#> <omicidx_db> OmicIDX release latest (published 2026-12-02)
 #> 
 #> geometadb
-#>   geo_supplemental_files    7,130,018
-#>   gpl                          29,166
-#>   gse                         299,765
-#>   gse_gpl                     345,234
-#>   gse_gsm                  10,615,354
-#>   gsm                       8,818,838
+#>   geo_supplemental_files    7,170,968
+#>   gpl                          29,324
+#>   gse                         302,487
+#>   gse_gpl                     345,274
+#>   gse_gsm                  10,683,166
+#>   gsm                       8,878,923
 #> 
 #> main
-#>   bioprojects                      1,133,204
-#>   biosamples                      60,645,792
-#>   db_creation_metadata
-#>   geo_platforms                       29,166
-#>   geo_samples                      8,818,838
-#>   geo_series                         299,765
+#>   bioprojects                      1,146,181
+#>   biosamples                      61,891,234
+#>   biosamples__attribute_recs     900,240,874
+#>   ebi_biosamples                  55,268,604
+#>   geo_platforms                       29,324
+#>   geo_samples                      8,878,923
+#>   geo_series                         302,487
 #>   geo_series_with_rnaseq_counts       27,714
-#>   sra_accessions                 163,477,940
-#>   sra_experiments                 42,771,188
-#>   sra_runs                        45,687,189
-#>   sra_samples                     44,784,635
-#>   sra_studies                        777,168
+#>   metahq_annotations               1,153,814
+#>   metahq_entities                    594,540
+#>   metahq_external_links               22,008
+#>   metahq_ontology_ancestors        1,007,794
+#>   metahq_ontology_synonyms           124,992
+#>   metahq_ontology_terms               39,104
+#>   metahq_refinebio_map               276,049
+#>   sra_accessions                 165,778,347
+#>   sra_experiments                 43,319,461
+#>   sra_experiments__attributes     21,489,867
+#>   sra_runs                        46,373,078
+#>   sra_runs__attributes            44,422,078
+#>   sra_samples                     45,339,542
+#>   sra_samples__attributes        678,740,067
+#>   sra_studies                        786,567
+#>   sra_studies__attributes            318,558
+#> 
+#> metahq
+#>   annotation    1,153,814
 #> 
 #> sradb
-#>   experiment       42,771,188
-#>   human_runs        8,568,803
-#>   mouse_runs        4,426,634
-#>   rnaseq_runs       9,098,952
-#>   run              45,832,573
-#>   run_with_study   45,832,573
-#>   sample           44,784,635
-#>   sra              45,832,573
-#>   study               777,168
-#>   wgs_runs          9,645,478
+#>   experiment       43,319,461
+#>   human_runs        8,648,953
+#>   mouse_runs        4,468,444
+#>   rnaseq_runs       9,216,772
+#>   run              46,518,462
+#>   run_with_study   46,518,462
+#>   sample           45,339,542
+#>   sra              46,518,462
+#>   study               786,567
+#>   wgs_runs          9,787,361
 #> 
 #> Tables: db$<schema>$<table>. Connection: attr(db, "con").
 
@@ -207,13 +224,13 @@ db$geometadb$gse |>
     head(5) |>
     dplyr::collect()
 #> # A tibble: 5 × 3
-#>   gse       title                                                submission_date
-#>   <chr>     <chr>                                                <date>         
-#> 1 GSE288996 Simultaneous single cell CRISPR, RNA, and ATAC-seq … 2025-02-07     
-#> 2 GSE267097 Single Cell Analysis of Pre-Treatment Peripheral Im… 2024-05-09     
-#> 3 GSE226149 Gene expression profile at single cell level from G… 2023-02-26     
-#> 4 GSE305735 Whole-transcriptome-scale isoform-resolved spatial … 2025-08-18     
-#> 5 GSE287463 Single Cell Gene Expression Profiling of CD45+ Cell… 2025-01-20
+#>   gse      title                                                 submission_date
+#>   <chr>    <chr>                                                 <date>         
+#> 1 GSE90063 Perturb-seq: Dissecting molecular circuits with scal… 2016-11-18     
+#> 2 GSE92842 Single cell mRNAseq of Olfactory Epithelium and Neur… 2016-12-22     
+#> 3 GSE94050 Single cell analysis of sister blastomeres of 2-cell… 2017-01-25     
+#> 4 GSE95315 Transcriptome analysis of single cells from the mous… 2017-02-23     
+#> 5 GSE95445 Single cell RNA-seq of 444 epithelial cells from the… 2017-02-27
 ```
 
 ## SRAdb and GEOmetadb helpers
@@ -305,11 +322,11 @@ geo_search(con, "glioblastoma", limit = 5) |>
 #> # A tibble: 5 × 2
 #>   gse       title                                                               
 #>   <chr>     <chr>                                                               
-#> 1 GSE348401 Microglial lipid signaling drives glioblastoma invasion and represe…
-#> 2 GSE324817 Overlapping MHC class I/II epitopes program monocyte-derived dendri…
-#> 3 GSE325592 Overlapping MHC class I/II epitopes program monocyte-derived dendri…
-#> 4 GSE348147 Macrophage lipid signaling drives glioblastoma invasion and represe…
-#> 5 GSE325601 Overlapping MHC class I/II epitopes program monocyte-derived dendri…
+#> 1 GSE95386  TRIM24 is an oncogenic transcriptional co-activator of STAT3 in gli…
+#> 2 GSE96682  Prospective Isolation and Comparison of Human Germinal Matrix and G…
+#> 3 GSE99180  CD133hi, Notchhi, DP (double positive) and DN (double negative) in …
+#> 4 GSE165286 MicroRNA-138 Suppresses Glioblastoma Proliferation through Downregu…
+#> 5 GSE86511  Genome-wide chromatin binding of MYC, Omomyc, RNA polymerase II (Po…
 ```
 
 ### List-columns
@@ -327,8 +344,14 @@ SRA studies, drop out unless you pass `keep_empty = TRUE`:
 geo_search(con, "glioblastoma", limit = 5) |>
     dplyr::select(gse, sra_studies) |>
     tidyr::unnest_longer(sra_studies)
-#> # A tibble: 0 × 2
-#> # ℹ 2 variables: gse <chr>, sra_studies <chr>
+#> # A tibble: 5 × 2
+#>   gse       sra_studies
+#>   <chr>     <chr>      
+#> 1 GSE95386  SRP100743  
+#> 2 GSE96682  SRP101987  
+#> 3 GSE99180  SRP107791  
+#> 4 GSE165286 SRP302777  
+#> 5 GSE86511  SRP087437
 ```
 
 ## Downloading FASTQs
@@ -412,11 +435,11 @@ DBI::dbDisconnect(con)
 sessionInfo()
 #> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -435,10 +458,10 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] vctrs_0.7.3      cli_3.6.6        knitr_1.52       rlang_1.3.0     
-#>  [5] xfun_0.62        DBI_1.3.0        otel_0.2.0       purrr_1.2.2     
+#>  [5] xfun_0.63        DBI_1.4.0        otel_0.3.0       purrr_1.2.2     
 #>  [9] generics_0.1.4   jsonlite_2.0.0   glue_1.8.1       dbplyr_2.6.0    
 #> [13] htmltools_0.5.9  rmarkdown_2.32   evaluate_1.0.5   tibble_3.3.1    
-#> [17] fastmap_1.2.0    yaml_2.3.12      lifecycle_1.0.5  duckdb_2.0.0    
+#> [17] fastmap_1.2.0    yaml_2.3.12      lifecycle_1.0.5  duckdb_2.0.1    
 #> [21] compiler_4.6.2   dplyr_1.2.1      blob_1.3.0       pkgconfig_2.0.3 
 #> [25] tidyr_1.3.2      digest_0.6.39    R6_2.6.1         utf8_1.2.6      
 #> [29] tidyselect_1.2.1 pillar_1.11.1    magrittr_2.0.5   withr_3.0.3     

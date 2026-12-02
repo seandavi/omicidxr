@@ -28,19 +28,19 @@ A tibble with columns `schema`, `table` and `type` (`"VIEW"` or
 ``` r
 con <- omicidx_connect()
 omicidx_tables(con)
-#> # A tibble: 28 × 3
-#>    schema    table                  type      
-#>    <chr>     <chr>                  <chr>     
-#>  1 geometadb geo_supplemental_files VIEW      
-#>  2 geometadb gpl                    VIEW      
-#>  3 geometadb gse                    VIEW      
-#>  4 geometadb gse_gpl                VIEW      
-#>  5 geometadb gse_gsm                VIEW      
-#>  6 geometadb gsm                    VIEW      
-#>  7 main      bioprojects            VIEW      
-#>  8 main      biosamples             VIEW      
-#>  9 main      db_creation_metadata   BASE TABLE
-#> 10 main      geo_platforms          VIEW      
-#> # ℹ 18 more rows
+#> # A tibble: 41 × 3
+#>    schema    table                      type 
+#>    <chr>     <chr>                      <chr>
+#>  1 geometadb geo_supplemental_files     VIEW 
+#>  2 geometadb gpl                        VIEW 
+#>  3 geometadb gse                        VIEW 
+#>  4 geometadb gse_gpl                    VIEW 
+#>  5 geometadb gse_gsm                    VIEW 
+#>  6 geometadb gsm                        VIEW 
+#>  7 main      bioprojects                VIEW 
+#>  8 main      biosamples                 VIEW 
+#>  9 main      biosamples__attribute_recs VIEW 
+#> 10 main      ebi_biosamples             VIEW 
+#> # ℹ 31 more rows
 DBI::dbDisconnect(con)
 ```

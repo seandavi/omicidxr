@@ -92,6 +92,6 @@ extensions (`httpfs`, `json`) are downloaded once and cached in
 con <- omicidx_connect()
 DBI::dbGetQuery(con, "SELECT count(*) AS n FROM sradb.study")
 #>        n
-#> 1 777168
+#> 1 786567
 DBI::dbDisconnect(con)
 ```

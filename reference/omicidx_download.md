@@ -33,8 +33,8 @@ omicidx_download(version = "latest", path, tables = NULL)
 ## Value
 
 `path`, invisibly. Open it with
-`DBI::dbConnect(duckdb::duckdb(), path)`; tables keep their names, for
-example `sradb.study`.
+`DBI::dbConnect(duckdb::duckdb(shared_home = FALSE), path)`; tables keep
+their names, for example `sradb.study`.
 
 ## Details
 
@@ -57,19 +57,13 @@ the limit resets. Setting `HF_TOKEN` raises the limit.
 path <- omicidx_download(
     "latest", tempfile(fileext = ".duckdb"), tables = "geometadb.gpl"
 )
-#> Copying 1 tables, about 0.0026 GB of Parquet, to /tmp/Rtmpu5XziN/file19ee7b678741.duckdb. The DuckDB file can be several times larger.
+#> Copying 1 tables, about 0.0026 GB of Parquet, to /tmp/RtmpuytEKv/file1d7131faea34.duckdb. The DuckDB file can be several times larger.
 #> Copying geometadb.gpl
-con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
-#> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmpu5XziN/duckdb
-#> This is removed when the R session ends.
-#> • Extensions are re-downloaded each session.
-#> • Secrets are lost.
-#> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-#> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-#> ℹ See ?duckdb_storage for details and alternatives.
+con <- DBI::dbConnect(
+    duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+)
 DBI::dbGetQuery(con, "SELECT count(*) AS n FROM geometadb.gpl")
 #>       n
-#> 1 29166
+#> 1 29324
 DBI::dbDisconnect(con)
 ```
