@@ -1,6 +1,11 @@
 # omicidxr 0.99.0
 
 * Bioconductor submission.
+* Opening a local copy from `omicidx_download()` is shown as
+  `DBI::dbConnect(duckdb::duckdb(shared_home = FALSE), path)`: quiet, and
+  kept away from DuckDB's shared `~/.duckdb` extension and secret store.
+  `omicidx_connect()` already was. Needs duckdb >= 1.5.5, the first with
+  `shared_home`.
 * Dated builds are kept for a week, and each week's last build (normally
   Sunday's) for five weeks, following OmicIDX's retention change
   (seandavi/omicidx#258); the docs and the aged-out error say so (#22).

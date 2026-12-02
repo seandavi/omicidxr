@@ -1,7 +1,7 @@
 # An offline stand-in for a connected release: views over local Parquet plus
 # the manifest row counts omicidx_release() returns.
 fake_release <- function(dir, manifest_n = 3) {
-    con <- DBI::dbConnect(duckdb::duckdb())
+    con <- DBI::dbConnect(duckdb::duckdb(shared_home = FALSE))
     DBI::dbExecute(con, "CREATE SCHEMA sradb")
     for (name in c("sra_runs", "sradb.study")) {
         file <- file.path(dir, paste0(name, ".parquet"))
@@ -28,7 +28,13 @@ test_that("copy_release materializes every table and checks the manifest", {
     path <- file.path(dir, "local.duckdb")
     expect_message(copy_release(con, path), "Copying sradb.study")
 
-    local <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+    # The documented way to open a copy: silent, and away from ~/.duckdb
+    # even where that exists (it does not on CI).
+    expect_silent(
+        local <- DBI::dbConnect(
+            duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+        )
+    )
     on.exit(DBI::dbDisconnect(local), add = TRUE)
     expect_equal(
         DBI::dbGetQuery(local, "SELECT count(*) AS n FROM sradb.study")$n, 3
@@ -94,7 +100,9 @@ test_that("omicidx_download copies chosen tables of the latest release", {
         ),
         "Copying 2 tables, about [0-9.]+ GB of Parquet"
     )
-    local <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+    local <- DBI::dbConnect(
+        duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+    )
     on.exit(DBI::dbDisconnect(local))
     expect_equal(nrow(omicidx_tables(local)), 2L)
     n <- DBI::dbGetQuery(local, "SELECT count(*) AS n FROM geometadb.gpl")$n

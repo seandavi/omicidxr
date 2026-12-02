@@ -1,6 +1,6 @@
 test_that("helpers reject things that are not connections", {
     expect_error(omicidx_tables("latest"), "must be a connection")
-    con <- DBI::dbConnect(duckdb::duckdb())
+    con <- DBI::dbConnect(duckdb::duckdb(shared_home = FALSE))
     on.exit(DBI::dbDisconnect(con))
     expect_error(omicidx_release(con), "not opened by omicidx_connect")
 })

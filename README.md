@@ -100,7 +100,9 @@ you need, such as the `geometadb` marts (about 4 GB of Parquet):
 path <- omicidx_download(
     "2026-10", "omicidx-geometadb-2026-10.duckdb", tables = "geometadb"
 )
-con <- DBI::dbConnect(duckdb::duckdb(), path, read_only = TRUE)
+con <- DBI::dbConnect(
+    duckdb::duckdb(shared_home = FALSE), path, read_only = TRUE
+)
 ```
 
 Setting `HF_TOKEN` to a HuggingFace access token raises the limit. On a
